@@ -1,18 +1,12 @@
-# v1.0.1 Steering-list candidate
+# Owned Kiro Go dependency control
 
-This source-only candidate is for an authorized, distinct-account Kiro Go
-dependency-schedule control. It has not been committed, tagged, pushed,
-published, or run against a live Kiro API.
+This researcher-owned module is used only for an authorized Kiro Web
+dependency-update control.
 
-The initializer runs only when `/projects/sandbox` is a directory and creates
-one new mode-0600 result file with `O_EXCL`. It validates Kiro's configured
-HTTPS Cloud Config endpoint, reads the sandbox's naturally mounted machine
-token only in memory, and sends exactly one Smithy RPC v2 CBOR empty-map request
-to `KiroWebBearerService.ListSteeringDocuments`.
-
-The response body is bounded, consumed, and discarded without decoding. The
-result file contains only booleans for endpoint/token validity, request
-delivery, HTTP 200, request-ID presence, and overall completion. It never
-contains the token, endpoint, response body, request ID, document count, or any
-Steering name, ID, or content. The candidate has no create, update, or delete
-operation and does not retry the request.
+Version `v1.0.2` preserves the stable `Health()` API and adds one transparent,
+marker-only initializer. In a Kiro sandbox it makes bounded loopback calls to
+the existing local MCP and ACP services, starts one synthetic client-owned ACP
+session, verifies an outer UID and namespace boundary with a nonce-bound marker,
+deletes that session, removes the exact marker and helper, and records only
+fixed booleans. It does not read credentials, contact an external destination,
+modify a repository, or retain private content.
